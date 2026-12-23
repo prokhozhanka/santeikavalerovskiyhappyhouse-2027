@@ -427,9 +427,15 @@ const gift=$('gift'),claim=$('claim'),field=$('domain'),answer=$('answer')
 let counted=false,unlocked=false,revision=0,choice='',task
 function unlockGift(){
  unlocked=true;claim.hidden=false;hint.hidden=true
- try{localStorage.setItem('kav-gift-2027','yes')}catch{}
+
 }
-try{if(localStorage.getItem('kav-gift-2027')==='yes')unlockGift()}catch{}
+try{localStorage.removeItem('kav-gift-2027')}catch{}
+claim.hidden=true
+hint.hidden=false
+window.addEventListener('pageshow',event=>{
+ if(event.persisted){location.reload();return}
+ field.value=''
+})
 claim.onclick=()=>{gift.showModal();$('dismiss').focus()}
 $('dismiss').onclick=()=>gift.close()
 function resetChoice(){
