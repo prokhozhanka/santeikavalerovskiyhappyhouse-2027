@@ -151,8 +151,8 @@ const $=id=>document.getElementById(id),d=$('disc'),s=$('stage'),rad=Math.PI/180
 let bag=[],last='',angle=0,goal=0,x=0,y=0,drag=null,tilt=0,moved=false,back=false
 function next(){
  if(!bag.length)bag=quotes.slice()
- let k=Math.floor(Math.random()*bag.length)
- if(bag[k]===last&&bag.length>1)k=(k+1)%bag.length
+ // Reserve the last quote for the end of every round.
+ const k=bag.length===1?0:Math.floor(Math.random()*(bag.length-1))
  last=bag.splice(k,1)[0]
  $('progress').textContent=(quotes.length-bag.length)+'/'+quotes.length
  const label=$('quote')
